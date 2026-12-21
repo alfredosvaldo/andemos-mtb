@@ -1,0 +1,31 @@
+# Andemos MTB
+
+Sitio de una página en HTML, CSS y JavaScript, sin instalación ni compilación. Para verlo en tu computador: `python3 -m http.server` y abre `http://localhost:8000`.
+
+## Videos
+Todo el material es de clases de Andemos. En computador cada película es un tríptico de tres tomas verticales; en teléfono es una sola toma vertical.
+
+| Archivo en `media/` | Dónde aparece |
+|---|---|
+| `hero`, `hero-m` | Portada |
+| `peques-m`, `ninos-m`, `salto.jpg` | Peques, Niños y jóvenes |
+| `adultos`, `adultos-m` | Adultos y familias |
+| `ruta`, `ruta-m` | La ruta: 4 tomas de 3 s exactos (posición, curvas, saltos, sendero) |
+| `final`, `final-m` | Cierre |
+
+Para cambiar una película, reemplaza el `.mp4` y su `.jpg` (primer cuadro) con el mismo nombre. Horizontal: 1600×948. Vertical: 576×1024. `ruta` avanza con el scroll y necesita cuadros clave frecuentes (`-g 8 -keyint_min 8 -sc_threshold 0` en ffmpeg).
+
+Graba en 4K, 60 cuadros por segundo, y pide los archivos originales: WhatsApp les baja mucho la calidad.
+
+## Antes de lanzar
+1. Tener autorización escrita de los apoderados de todos los menores que aparecen.
+2. Confirmar precios y horarios 2027 (el sitio dice 2026).
+3. Confirmar que las opiniones son reales y que sus autores autorizan publicarlas.
+4. Cambiar `https://alfredosvaldo.github.io/andemos-mtb/` por el dominio final en `index.html`, `robots.txt` y `sitemap.xml`.
+5. Agregar en `index.html` la etiqueta `<link rel="canonical">` con el dominio final y una dirección o comuna base en los datos `application/ld+json`.
+6. Borrar la línea `noindex` de `index.html`.
+7. Redirigir o dar de baja el sitio anterior en Netlify.
+8. Crear el Perfil de Empresa en Google, pedir reseñas ahí y registrar el sitio en Search Console.
+
+## Créditos
+- Tipografías: Anybody y Familjen Grotesk, SIL Open Font License.
