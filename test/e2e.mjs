@@ -54,8 +54,8 @@ async function run([name, engine, opts]) {
     }
   });
   await check('títulos dentro de la pantalla, incluso a máxima velocidad', async () => {
-    await page.addStyleTag({ content: ':root { --speed: 1 !important }' });
     await page.waitForTimeout(900);
+    await page.evaluate(() => document.querySelectorAll('.stretch').forEach(e => { e.style.transform = `scaleX(${1 + (parseFloat(getComputedStyle(e).getPropertyValue('--give')) || 45) / 400})`; }));
     const over = await page.evaluate(() => [...document.querySelectorAll('.skills h3, .rider h3, .amount, .spots b, .end h2, h1 span')].filter(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right > innerWidth + 1; }).map(e => e.textContent));
     assert.equal(over.join(', '), '');
   });
