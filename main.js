@@ -132,7 +132,6 @@ const words = $$('.stretch').map(el => ({ el, give: 0, on: false }));
 const near = new IntersectionObserver(es => es.forEach(e => {
   const w = words.find(w => w.el === e.target);
   w.on = e.isIntersecting;
-  w.el.style.willChange = w.on ? 'transform' : '';
 }));
 words.forEach(w => near.observe(w.el));
 let shown = 0;
@@ -146,7 +145,10 @@ function frame(time) {
   if (speed < .004) speed = 0;
   if (speed !== shown) {
     shown = speed;
-    for (const w of words) if (w.on || !speed) w.el.style.transform = speed ? `scaleX(${(1 + speed * w.give / 400).toFixed(4)})` : '';
+    for (const w of words) if (w.on || !speed) {
+      w.el.style.willChange = speed ? 'transform' : ''; // capa propia solo mientras se mueve
+      w.el.style.transform = speed ? `scaleX(${(1 + speed * w.give / 400).toFixed(4)})` : '';
+    }
   }
   if (dy) {
     header.classList.toggle('solid', y > innerHeight * .8);

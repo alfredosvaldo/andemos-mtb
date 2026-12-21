@@ -59,6 +59,17 @@ async function run([name, engine, opts]) {
     const over = await page.evaluate(() => [...document.querySelectorAll('.skills h3, .rider h3, .amount, .spots b, .end h2, h1 span')].filter(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right > innerWidth + 1; }).map(e => e.textContent));
     assert.equal(over.join(', '), '');
   });
+  if (!opts.hasTouch) await check('lugares: el mouse no deja restos ni cambia el alto', async () => {
+    const row = page.locator('.spots li').nth(3), word = row.locator('b');
+    await page.mouse.move(2, 2); await row.scrollIntoViewIfNeeded(); await page.waitForTimeout(1500);
+    const shot = async () => (await row.screenshot()).toString('base64'), h = (await row.boundingBox()).height, before = await shot();
+    await word.hover(); await page.waitForTimeout(700);
+    assert.equal((await row.boundingBox()).height, h);
+    assert.notEqual(await shot(), before);
+    assert.equal(await word.evaluate(e => getComputedStyle(e).willChange), 'auto');
+    await page.mouse.move(2, 2); await page.waitForTimeout(700);
+    assert.equal(await shot(), before);
+  });
   await check('opiniones: flechas', async () => {
     await page.locator('.voices').scrollIntoViewIfNeeded();
     await press(page.locator('[data-step="1"]'));
