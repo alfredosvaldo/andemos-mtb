@@ -12,13 +12,18 @@ Todo el material es de clases de Andemos. En computador cada película es un tr�
 | `adultos`, `adultos-m` | Adultos y familias |
 | `ruta`, `ruta-m` | La ruta: 4 tomas de 3 s exactos (posición, curvas, saltos, sendero) |
 | `final`, `final-m` | Cierre |
+| `transporte.jpg`, `grupo.jpg` | Dónde y cuándo, Familias |
 
 Para cambiar una película, reemplaza el `.mp4` y su `.jpg` (primer cuadro) con el mismo nombre. Horizontal: 1600×948. Vertical: 576×1024. `ruta` avanza con el scroll y necesita cuadros clave frecuentes (`-g 8 -keyint_min 8 -sc_threshold 0` en ffmpeg).
 
 Graba en 4K, 60 cuadros por segundo, y pide los archivos originales: WhatsApp les baja mucho la calidad.
 
+## Prueba automática
+Recorre el sitio como un visitante en iPhone, Android, iPad y computador (Safari y Chrome):
+`npm i --no-save playwright && npx playwright install chromium webkit && node test/e2e.mjs`
+
 ## Antes de lanzar
-1. Tener autorización escrita de los apoderados de todos los menores que aparecen.
+1. Guardar la autorización escrita de los apoderados (permiso confirmado el 21-12-2026).
 2. Confirmar precios y horarios 2027 (el sitio dice 2026).
 3. Confirmar que las opiniones son reales y que sus autores autorizan publicarlas.
 4. Cambiar `https://alfredosvaldo.github.io/andemos-mtb/` por el dominio final en `index.html`, `robots.txt` y `sitemap.xml`.

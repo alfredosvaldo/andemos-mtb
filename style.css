@@ -56,7 +56,7 @@ main { position: relative; overflow-x: clip; }
 .hero-copy { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(24px, 3.4vw, 52px); }
 .hero h1 { font-size: clamp(56px, 11.6vw, 215px); line-height: .84; font-weight: 850; }
 .hero h1 span { display: block; transform-origin: left; white-space: nowrap; }
-.hero .a { --w: 62; } .hero .b { --w: 96; } .hero .c { --w: 62; }
+.hero .a { --w: 62; } .hero .b { --w: 96; --give: 5; } .hero .c { --w: 62; }
 .js .hero h1 span { animation: open 1.3s cubic-bezier(.16, 1, .3, 1) backwards; }
 @keyframes open { from { font-stretch: 50%; opacity: 0; } }
 .hero-foot, .end-foot { display: flex; justify-content: space-between; align-items: end; gap: 28px 60px; margin-top: clamp(22px, 2.6vw, 44px); }
@@ -121,6 +121,8 @@ main { position: relative; overflow-x: clip; }
 .hours strong { font-weight: inherit; color: var(--mint); }
 .when div p + p { margin-top: 1em; }
 
+.truck { grid-column: 1 / -1; display: block; width: 100%; height: auto; margin-top: clamp(20px, 3vw, 50px); }
+
 /* Precios */
 .prices { background: var(--dirt); color: #fff; padding-block: var(--gap); }
 .prices h2 { margin-bottom: clamp(44px, 6vw, 96px); }
@@ -133,7 +135,8 @@ main { position: relative; overflow-x: clip; }
 .fine { display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px 60px; border-top: 2px solid #fff; padding-top: 26px; }
 
 /* Familias */
-.voices { padding-block: var(--gap); }
+.voices { padding-block: var(--gap) 0; }
+.crew { display: block; width: calc(100% + var(--pad) * 2); height: auto; margin: clamp(60px, 7vw, 120px) calc(var(--pad) * -1) 0; }
 .voices-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
 .arrows { display: flex; gap: 10px; }
 html:not(.js) .arrows { display: none; }
@@ -164,7 +167,7 @@ details[open]::details-content { height: auto; }
 /* Final */
 .end { position: relative; min-height: 100svh; display: flex; align-items: end; overflow: clip; }
 .end .over { width: 100%; padding-bottom: clamp(30px, 4vw, 64px); }
-.end h2 { --w: 88; font-size: clamp(60px, 14.6vw, 290px); line-height: .84; font-weight: 850; white-space: nowrap; }
+.end h2 { --w: 88; --give: 8; font-size: clamp(60px, 14.6vw, 290px); line-height: .84; font-weight: 850; white-space: nowrap; }
 .end .acts { justify-content: flex-end; max-width: 44em; }
 footer { padding: 24px var(--pad) 84px; font-size: 16px; }
 .pause { position: fixed; right: 10px; bottom: 10px; z-index: 19; width: 44px; height: 44px; background: var(--forest); border: 0; cursor: pointer; }
@@ -178,6 +181,7 @@ footer { padding: 24px var(--pad) 84px; font-size: 16px; }
 }
 @media (max-width: 700px) {
   .stretch { --give: 16; }
+  .hero .stretch, .end .stretch { --give: 3; }
   .hero h1 { font-size: min(21vw, 11.4svh); }
   .hero h1 span { white-space: normal; }
   .hero .a { --w: 82; } .hero .b { --w: 72; } .hero .c { --w: 62; }
@@ -185,7 +189,7 @@ footer { padding: 24px var(--pad) 84px; font-size: 16px; }
   .hero .acts, .end .acts { justify-content: flex-start; }
   .hero-copy { padding-bottom: 66px; }
   .rider h3 { font-size: 20vw; }
-  .r1 h3 { --w: 98; }
+  .r1 h3 { --w: 98; --give: 10; }
   .rider .win, .rider .say { grid-column: 1 / -1; grid-row: auto; }
   .r2 h3 { text-align: left; }
   .rider .win { margin-inline: calc(var(--pad) * -1); aspect-ratio: 4 / 5; }
