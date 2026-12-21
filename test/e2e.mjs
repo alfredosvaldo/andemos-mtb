@@ -6,6 +6,9 @@ const URL_ = process.argv[2] || 'https://alfredosvaldo.github.io/andemos-mtb/';
 const runs = [
   ['iPhone Safari', webkit, devices['iPhone 13']],
   ['iPhone SE Safari', webkit, devices['iPhone SE']],
+  ['Teléfono chico', chromium, { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true }],
+  ['iPhone acostado', webkit, { viewport: { width: 844, height: 390 }, hasTouch: true }],
+  ['Notebook chico', chromium, { viewport: { width: 1024, height: 768 } }],
   ['Android Chrome', chromium, devices['Pixel 7']],
   ['iPad Safari', webkit, devices['iPad Mini']],
   ['Escritorio Safari', webkit, { viewport: { width: 1440, height: 900 } }],
@@ -26,12 +29,30 @@ async function run([name, engine, opts]) {
 
   await check('portada: título y botón a la vista', async () => {
     const h = page.viewportSize().height;
-    for (const s of ['h1', '.hero .btn']) { const b = await page.locator(s).boundingBox(); assert(b.y >= 0 && b.y + b.height <= h, `${s} fuera de pantalla: ${b.y}+${b.height} > ${h}`); }
+    if (h >= 600) for (const s of ['h1', '.hero .btn']) { const b = await page.locator(s).boundingBox(); assert(b.y >= 0 && b.y + b.height <= h, `${s} fuera de pantalla: ${b.y}+${b.height} > ${h}`); }
   });
   await check('portada: el video corre', () => until(() => document.querySelector('.hero video').currentTime > .2));
   await check('video vertical en pantallas verticales', async () => {
     const src = await page.locator('.hero video').getAttribute('src');
     assert.equal(src.includes('-m.mp4'), opts.viewport.width < opts.viewport.height);
+  });
+  await check('nada se encima: portada, menú y la ruta', async () => {
+    const hits = () => page.evaluate(() => {
+      const box = e => { const r = document.createRange(); r.selectNodeContents(e); return e.matches('.pause, .btn') ? e.getBoundingClientRect() : r.getBoundingClientRect(); };
+      const els = [...document.querySelectorAll('.logo img, .top nav a, .go, .hero h1, .hero-foot > p, .hero .acts a, .pause, .stage > h2, .skills .on h3, .skills .on p')]
+        .map(e => [e, e.matches('img') ? e.getBoundingClientRect() : box(e)]).filter(([e, r]) => r.width && r.bottom > 0 && r.top < innerHeight && !(e.closest('.top.away')) && !e.hidden);
+      const out = [];
+      els.forEach(([a, x], i) => els.slice(i + 1).forEach(([b, y]) => {
+        if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 2 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 6) out.push(`${a.textContent || a.className || 'logo'} / ${b.textContent || b.className}`);
+      }));
+      return out;
+    });
+    await go(0); await page.waitForTimeout(1400); assert.equal((await hits()).join(' | '), '');
+    for (const f of [.1, .38, .62, .92]) {
+      await page.evaluate(f => { const r = document.querySelector('.ruta'); scrollTo({ top: r.offsetTop + (r.offsetHeight - innerHeight) * f, behavior: 'instant' }); }, f);
+      await page.waitForTimeout(1300); assert.equal((await hits()).join(' | '), '');
+    }
+    await go(0); await page.waitForTimeout(500);
   });
   await check('botón pausa y reanuda', async () => {
     await press(page.locator('.pause')); await until(() => document.querySelector('.hero video').paused);
@@ -102,7 +123,7 @@ async function run([name, engine, opts]) {
     if (opts.hasTouch) for (const l of await page.locator('.btn, .txt, .go, .pause, .arrows button').all()) { const b = await l.boundingBox(); if (b) assert(b.height >= 40, `muy bajo para el dedo (${Math.round(b.height)}px): ${await l.textContent()}`); }
   });
   await check('sin desborde lateral ni errores', async () => {
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); assert.deepEqual(errors, []);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); assert.equal(errors.join(' | '), '');
   });
   await browser.close();
   return [name, out];

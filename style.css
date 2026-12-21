@@ -24,7 +24,7 @@ section { scroll-margin-top: 60px; }
 
 main { position: relative; overflow-x: clip; }
 .over { position: relative; z-index: 2; padding-inline: var(--pad); }
-.film { display: block; width: 100%; height: 100%; object-fit: cover; background: #1c2016; }
+.film { display: block; width: 100%; height: 100%; object-fit: cover; background: #1c2016; scale: 1.012; /* esconde el borde oscuro del tríptico */ }
 .trail { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .trail svg { position: absolute; left: 0; width: 100%; overflow: visible; }
 .trail path { stroke-width: clamp(3px, .42vw, 7px); stroke-linecap: round; }
@@ -43,7 +43,7 @@ main { position: relative; overflow-x: clip; }
 .top nav a:hover { text-decoration: underline; }
 .go { font-weight: 700; font-size: 17px; color: var(--mint); padding-block: 8px; }
 
-.btn { display: inline-block; background: var(--mint); color: var(--forest); font-weight: 700; text-decoration: none; padding: 17px 26px; transition: background .2s; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); }
+.btn { display: inline-block; white-space: nowrap; background: var(--mint); color: var(--forest); font-weight: 700; text-decoration: none; padding: 17px 26px; transition: background .2s; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); }
 .btn:hover { background: #fff; }
 .btn:focus-visible { outline-offset: -5px; outline-color: var(--forest); }
 .txt { display: inline-block; padding-block: 8px; }
@@ -70,7 +70,7 @@ main { position: relative; overflow-x: clip; }
 .rider { margin-top: var(--gap); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: clamp(18px, 2.2vw, 36px); }
 .rider h3 { grid-column: 1 / -1; font-size: clamp(50px, 13vw, 240px); line-height: .82; font-weight: 850; --w: 70; }
 .win { overflow: clip; }
-.fact { font-weight: 700; margin-bottom: .6em; }
+.fact { font-weight: 700; margin-bottom: .6em; text-wrap: balance; }
 .say { align-self: end; }
 .r1 h3 { --w: 135; }
 .r1 .win { grid-column: 1 / 6; aspect-ratio: 4 / 5; }
@@ -95,10 +95,10 @@ main { position: relative; overflow-x: clip; }
 .ruta { position: relative; z-index: 3; height: 520vh; background: var(--forest); }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
 .stage > .film { position: absolute; inset: 0; }
-.stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(12 15 10 / .9), rgb(12 15 10 / .28) 62%, rgb(12 15 10 / .55)); }
+.stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(12 15 10 / .9), rgb(12 15 10 / .38) 62%, rgb(12 15 10 / .55)); }
 .stage > h2 { position: absolute; z-index: 2; top: clamp(78px, 11vh, 120px); left: var(--pad); max-width: 23em; font: 500 clamp(19px, 1.7vw, 28px)/1.3 Familjen, sans-serif; letter-spacing: -.01em; }
-.skills li { position: absolute; z-index: 2; inset: auto var(--pad) clamp(150px, 25vh, 250px); display: grid; grid-template-columns: 1.9fr 1fr; gap: 20px 48px; align-items: end; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
-.skills li.on { opacity: 1; visibility: visible; }
+.skills li { position: absolute; z-index: 2; inset: auto var(--pad) clamp(150px, 25vh, 250px); display: grid; grid-template-columns: 1.9fr 1fr; gap: 20px 48px; align-items: end; opacity: 0; visibility: hidden; transition: opacity .1s, visibility .1s; }
+.skills li.on { opacity: 1; visibility: visible; transition: opacity .3s .1s, visibility 0s .1s; /* entra cuando la anterior ya salió */ }
 .skills h3 { font-size: clamp(56px, 12.5vw, 230px); line-height: .82; font-weight: 850; font-stretch: 105%; transform: scaleX(.55); transform-origin: left; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
 .skills .on h3 { transform: none; }
 .skills li:last-child h3 { font-size: clamp(46px, 8.6vw, 160px); }
@@ -176,11 +176,12 @@ footer { padding: 24px var(--pad) 84px; font-size: 16px; }
 .pause::before { content: ''; display: block; width: 14px; height: 16px; margin: auto; border: solid var(--bone); border-width: 0 4px; }
 .pause.off::before { border-width: 8px 0 8px 14px; border-color: transparent transparent transparent var(--bone); height: 0; width: 0; }
 
-@media (max-width: 900px) {
-  .top nav { display: none; }
-  .hero-copy, .end .over { padding-bottom: 70px; }
-}
+@media (max-width: 1200px) { .hero-copy, .end .over { padding-bottom: 70px; } }
+@media (max-width: 900px) { .top nav { display: none; } }
 @media (max-width: 700px) {
+  .hero { height: auto; min-height: 100svh; display: grid; }
+  .hero-copy { height: auto; padding-top: 84px; }
+  .hero::after, .end::after { background: linear-gradient(to top, rgb(12 15 10 / .88), rgb(12 15 10 / .6) 50%, rgb(12 15 10 / .2) 75%, rgb(12 15 10 / .42)); }
   .stretch { --give: 16; }
   .hero .stretch, .end .stretch { --give: 3; }
   .hero h1 { font-size: min(21vw, 11.4svh); }
@@ -210,6 +211,23 @@ footer { padding: 24px var(--pad) 84px; font-size: 16px; }
   .voices-head { flex-direction: column; align-items: start; }
   .end h2 { font-size: 19vw; --w: 68; }
   .end .over { padding-bottom: 70px; }
+}
+
+@media (max-width: 360px) {
+  .btn { white-space: normal; }
+  .hero .acts { padding-right: 48px; } /* deja libre el botón de pausa */
+}
+/* Teléfono acostado */
+@media (max-height: 520px) and (min-width: 480px) {
+  .hero { height: auto; min-height: 100svh; display: grid; }
+  .hero-copy { height: auto; padding-top: 64px; padding-bottom: 24px; }
+  .hero h1 { font-size: min(11.6vw, 20svh); }
+  .hero-foot { margin-top: 16px; padding-right: 46px; }
+  .stage > h2 { top: 20px; font-size: 17px; }
+  .skills li { bottom: 25vh; }
+  .skills h3 { font-size: min(12.5vw, 27svh); }
+  .skills li:last-child h3 { font-size: min(8.6vw, 20svh); }
+  .faq h2 { position: static; }
 }
 
 /* Sin JS o con movimiento reducido: la ruta se lee como una lista normal */

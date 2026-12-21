@@ -59,7 +59,8 @@ function drawTrail() {
   const L = pad * .42, R = W - pad * .42, h = gap * .36;
   let x = R, y = innerHeight * .5;
   // Un SVG por tramo: al avanzar solo se repinta el tramo donde va la punta
-  const parts = [[0, y, `M${W * .55},0C${W * .55},${innerHeight * .3} ${R},${innerHeight * .12} ${R},${y}`]];
+  // El primero parte entre el logo y el menú; en celular dobla antes del título
+  const parts = [[0, y, W > 700 ? `M${W * .3},0C${W * .3},${innerHeight * .3} ${R},${innerHeight * .12} ${R},${y}` : `M${W * .6},0C${W * .6},90 ${R},45 ${R},150L${R},${y}`]];
   for (const c of crossings) {
     const to = x === R ? L : R;
     parts.push([y, c + h, `M${x},${y}L${x},${c - h}C${x},${c + h * .7} ${to},${c - h * .7} ${to},${c + h}`]);
@@ -152,7 +153,7 @@ function frame(time) {
   }
   if (dy) {
     header.classList.toggle('solid', y > innerHeight * .8);
-    header.classList.toggle('away', dy > 0 && y > innerHeight * .5);
+    header.classList.toggle('away', (dy > 0 && y > innerHeight * .5) || (innerHeight <= 520 && y > box.top - 60 && y < box.top + box.height)); // acostado, el menú taparía la ruta
   }
   const goal = lenAt(y + innerHeight * .72);
   if (Math.abs(goal - tip) > .3) { tip += (goal - tip) * ease(130); drawTip(tip); }
