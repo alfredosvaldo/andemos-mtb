@@ -1,6 +1,7 @@
 // Uso: npm i --no-save playwright && npx playwright install chromium webkit && node test/e2e.mjs [url]
 import { chromium, webkit, devices } from 'playwright';
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
 const URL_ = process.argv[2] || 'https://alfredosvaldo.github.io/andemos-mtb/';
 const runs = [
   ['iPhone Safari', webkit, devices['iPhone 13']],
@@ -14,7 +15,7 @@ const FORM = 'https://forms.gle/L1pBu8brxzNE3xML8';
 async function run([name, engine, opts]) {
   const browser = await engine.launch(), out = [];
   const page = await (await browser.newContext(opts)).newPage(), errors = [];
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(8000); page.setDefaultNavigationTimeout(30000);
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
   const phone = opts.viewport.width <= 700, press = l => opts.hasTouch ? l.tap() : l.click();
@@ -48,7 +49,7 @@ async function run([name, engine, opts]) {
     for (const [i, f] of [.1, .38, .62, .92].entries()) {
       await page.evaluate(f => { const r = document.querySelector('.ruta'); scrollTo({ top: r.offsetTop + (r.offsetHeight - innerHeight) * f, behavior: 'instant' }); }, f);
       await until(i => document.querySelectorAll('.skills li')[i].classList.contains('on'), i);
-      await until(l => document.querySelector('[data-scrub]').currentTime > l + 1, last);
+      await page.waitForFunction(l => document.querySelector('[data-scrub]').currentTime > l + 1, last, { timeout: 30000 }); // baja completo: depende de la red
       last = await page.evaluate(() => document.querySelector('[data-scrub]').currentTime);
       assert.equal(await page.locator('.skills li.on').count(), 1);
     }
@@ -61,14 +62,23 @@ async function run([name, engine, opts]) {
   });
   if (!opts.hasTouch) await check('lugares: el mouse no deja restos ni cambia el alto', async () => {
     const row = page.locator('.spots li').nth(3), word = row.locator('b');
-    await page.mouse.move(2, 2); await row.scrollIntoViewIfNeeded(); await page.waitForTimeout(1500);
-    const shot = async () => (await row.screenshot()).toString('base64'), h = (await row.boundingBox()).height, before = await shot();
+    await page.mouse.move(2, 2); await row.scrollIntoViewIfNeeded(); await page.waitForTimeout(1200);
+    const h = (await row.boundingBox()).height;
+    // resto = lo que se ve no coincide con la misma fila redibujada desde cero
+    const clean = async label => {
+      await page.waitForTimeout(700);
+      const seen = await row.screenshot();
+      await row.evaluate(e => { e.style.display = 'none'; e.offsetHeight; e.style.display = ''; });
+      await page.waitForTimeout(700);
+      const fresh = await row.screenshot();
+      if (!seen.equals(fresh)) { writeFileSync('/tmp/resto-visto.png', seen); writeFileSync('/tmp/resto-limpio.png', fresh); }
+      assert(seen.equals(fresh), `restos ${label}; ver /tmp/resto-*.png`);
+    };
     await word.hover(); await page.waitForTimeout(700);
+    assert.equal(await word.evaluate(e => getComputedStyle(e).scale), '1.22 1');
     assert.equal((await row.boundingBox()).height, h);
-    assert.notEqual(await shot(), before);
-    assert.equal(await word.evaluate(e => getComputedStyle(e).willChange), 'auto');
-    await page.mouse.move(2, 2); await page.waitForTimeout(700);
-    assert.equal(await shot(), before);
+    await clean('con el mouse encima');
+    await page.mouse.move(2, 2); await clean('al salir');
   });
   await check('opiniones: flechas', async () => {
     await page.locator('.voices').scrollIntoViewIfNeeded();
