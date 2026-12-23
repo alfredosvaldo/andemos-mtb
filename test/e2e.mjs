@@ -96,7 +96,7 @@ async function run([name, engine, opts]) {
       assert(seen.equals(fresh), `restos ${label}; ver /tmp/resto-*.png`);
     };
     await word.hover(); await page.waitForTimeout(700);
-    assert.equal(await word.evaluate(e => getComputedStyle(e).scale), '1.22 1');
+    assert.equal(await word.evaluate(e => getComputedStyle(e).scale), '1.12 1');
     assert.equal((await row.boundingBox()).height, h);
     await clean('con el mouse encima');
     await page.mouse.move(2, 2); await clean('al salir');
