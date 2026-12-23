@@ -17,20 +17,16 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 ul, ol { list-style: none; }
 h1, h2, h3, .amount, .spots b, .hours { font-family: Tektur, 'Arial Narrow', sans-serif; font-weight: 750; line-height: .92; letter-spacing: 0; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
-.who :focus-visible, .faq :focus-visible { outline-color: var(--petrol); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--mint); color: var(--graphite); padding: 12px 18px; }
 section { scroll-margin-top: 60px; }
 
 main { position: relative; overflow-x: clip; }
 .over { position: relative; z-index: 2; padding-inline: var(--pad); }
-.film { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--stone); filter: grayscale(1) contrast(1.08); scale: 1.012; /* esconde el borde oscuro del tríptico */ }
+.film { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--stone); scale: 1.012; /* esconde el borde oscuro del tríptico */ }
 .trail { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .trail svg { position: absolute; left: 0; width: 100%; overflow: visible; }
 .trail path { stroke-width: clamp(3px, .42vw, 7px); stroke-linecap: round; }
-
-/* Fotos en blanco y negro o teñidas de petróleo: manual, p. 9 */
-.still, .truck, .crew { filter: grayscale(1) contrast(1.08); }
 
 /* La letra se estira con la velocidad de la bajada: main.js usa --give (cuánto cede) */
 .stretch { --w: 100; font-stretch: calc(var(--w) * 1%); transform-origin: left; }
@@ -55,6 +51,7 @@ main { position: relative; overflow-x: clip; }
 /* Portada */
 .hero { position: relative; height: 100svh; min-height: 600px; overflow: clip; }
 .hero > .film, .end > .film { position: absolute; inset: 0; }
+/* Teñidos de petróleo: manual, p. 9. Las fotos de alumnos van a color */
 .hero > .film, .end > .film, .stage > .film { filter: grayscale(1) contrast(1.3) brightness(1.12); }
 .hero::after, .end::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 24 27 / .86), rgb(0 24 27 / .2) 60%, rgb(0 24 27 / .3)), rgb(0 96 106 / .34); }
 .hero-copy { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(24px, 3.4vw, 52px); }
@@ -69,13 +66,14 @@ main { position: relative; overflow-x: clip; }
 .hero .acts { justify-content: flex-end; }
 
 /* Para quién */
-.who { background: var(--mint); color: var(--graphite); padding-block: var(--gap); }
+.who { background: var(--graphite); padding-block: var(--gap); }
 .lede { font: 500 clamp(23px, 2.7vw, 47px)/1.15 Montserrat, sans-serif; letter-spacing: -.025em; max-width: 21em; margin-left: auto; }
 .rider { margin-top: var(--gap); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: clamp(18px, 2.2vw, 36px); }
 .rider h3 { grid-column: 1 / -1; font-size: clamp(50px, 13vw, 240px); line-height: .82; font-weight: 850; --w: 75; }
 .win { overflow: clip; }
 .fact { font-weight: 700; margin-bottom: .6em; text-wrap: balance; }
 .say { align-self: end; }
+.rider h3 { color: var(--mint); }
 .r1 h3 { --w: 100; font-size: clamp(50px, 18vw, 330px); }
 .r1 .win { grid-column: 1 / 6; aspect-ratio: 4 / 5; }
 .r1 .say { grid-column: 7 / 11; }
@@ -155,16 +153,16 @@ figcaption { margin-top: 1.8em; }
 figcaption b { display: block; }
 
 /* Preguntas */
-.faq { background: var(--mint); color: var(--graphite); padding-block: var(--gap); }
+.faq { background: var(--stone); padding-block: var(--gap); }
 .faq .over { display: grid; grid-template-columns: 1fr 1.7fr; gap: 40px 60px; }
 .faq h2 { position: sticky; top: 100px; align-self: start; }
-details { border-top: 1px solid rgb(35 31 32 / .4); interpolate-size: allow-keywords; }
-details:last-child { border-bottom: 1px solid rgb(35 31 32 / .4); }
+details { border-top: 1px solid rgb(255 255 255 / .28); interpolate-size: allow-keywords; }
+details:last-child { border-bottom: 1px solid rgb(255 255 255 / .28); }
 summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding-block: 20px; font-weight: 600; font-size: clamp(20px, 1.8vw, 29px); line-height: 1.2; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: '+'; font-weight: 400; font-size: 1.3em; line-height: .9; }
 details[open] summary::after { content: '–'; }
-summary:hover { color: var(--petrol); }
+summary:hover, summary::after { color: var(--mint); }
 details p { max-width: 38em; padding-bottom: 28px; }
 details::details-content { height: 0; overflow: clip; transition: height .35s, content-visibility .35s allow-discrete; }
 details[open]::details-content { height: auto; }
@@ -176,7 +174,7 @@ details[open]::details-content { height: auto; }
 .end .acts { justify-content: flex-end; max-width: 44em; }
 footer { padding: clamp(40px, 5vw, 80px) var(--pad) 84px; font-size: 15px; }
 footer img { display: block; width: clamp(220px, 24vw, 380px); height: auto; margin-bottom: 28px; }
-.pause { position: fixed; right: 10px; bottom: 10px; z-index: 19; width: 44px; height: 44px; background: var(--graphite); border: 0; cursor: pointer; }
+.pause { position: fixed; right: 10px; bottom: 10px; z-index: 19; width: 44px; height: 44px; background: var(--stone); border: 0; cursor: pointer; }
 .pause[hidden] { display: none; }
 .pause::before { content: ''; display: block; width: 14px; height: 16px; margin: auto; border: solid #fff; border-width: 0 4px; }
 .pause.off::before { border-width: 8px 0 8px 14px; border-color: transparent transparent transparent #fff; height: 0; width: 0; }

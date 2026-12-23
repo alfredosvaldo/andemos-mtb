@@ -35,5 +35,5 @@ Recorre el sitio como un visitante en iPhone, Android, iPad y computador (Safari
 ## Créditos
 - Tipografías: Tektur (títulos) y Montserrat (textos, la secundaria del manual), SIL Open Font License.
 - El manual pide Triakis para títulos, pero su versión gratuita es solo para uso personal. Si Andemos tiene la licencia web, copiar el archivo a `fonts/` y cambiar la primera línea de `style.css`.
-- Colores, fotos en blanco y negro o petróleo, huella y logo: manual de marca, MENTA Agencia Creativa, 2023.
+- Colores (fondo grafito, menta como acento), videos en petróleo, huella y logo: manual de marca, MENTA Agencia Creativa, 2023.
 - `v1/`: primer borrador, antes de aplicar el manual. Borrar la carpeta al lanzar.
