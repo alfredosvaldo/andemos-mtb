@@ -23,10 +23,11 @@ if (!reduced) {
     load.unobserve(v);
     const url = file(v) + '.mp4';
     v.preload = 'auto';
-    if (!v.hasAttribute('data-scrub')) { v.src = url; sync(v); return; }
-    // Completo en memoria: avanzar con el scroll no depende de la red
+    // Completo en memoria: avanzar con el scroll no depende de la red, y Safari
+    // no reproduce desde Cloudflare Workers, que no entrega el archivo por partes
     fetch(url).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => {
       v.src = URL.createObjectURL(b);
+      if (!v.hasAttribute('data-scrub')) return sync(v);
       // iOS no pinta cuadros al buscar hasta que el video corrió una vez
       return v.play().then(() => v.pause());
     }).catch(() => {}); // sin video queda el póster

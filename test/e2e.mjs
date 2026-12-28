@@ -33,8 +33,8 @@ async function run([name, engine, opts]) {
   });
   await check('portada: el video corre', () => until(() => document.querySelector('.hero video').currentTime > .2));
   await check('video vertical en pantallas verticales', async () => {
-    const src = await page.locator('.hero video').getAttribute('src');
-    assert.equal(src.includes('-m.mp4'), opts.viewport.width < opts.viewport.height);
+    const alto = await page.locator('.hero video').evaluate(v => v.videoHeight > v.videoWidth);
+    assert.equal(alto, opts.viewport.width < opts.viewport.height);
   });
   await check('nada se encima: portada, menú y la ruta', async () => {
     const hits = () => page.evaluate(() => {
