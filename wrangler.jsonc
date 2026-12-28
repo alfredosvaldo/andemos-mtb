@@ -1,0 +1,9 @@
+{
+  // Cada push a main publica en clasesdebici.cl (Cloudflare Workers Builds)
+  "name": "andemos-mtb",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "clasesdebici.cl", "custom_domain": true }
+  ]
+}
