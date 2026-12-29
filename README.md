@@ -30,7 +30,7 @@ Vive en https://clasesdebici.cl (Cloudflare, plan gratis). Cada push a `main` se
 2. Confirmar precios y horarios 2027 (el sitio dice 2026: en `index.html`, textos y datos `ld+json`).
 3. Confirmar que las opiniones son reales y que sus autores autorizan publicarlas.
 4. Redirigir el sitio anterior en Netlify a clasesdebici.cl, para no competir con él mismo en Google.
-5. Crear el Perfil de Empresa en Google, pedir reseñas ahí y registrar el sitio en Search Console (sitemap: `/sitemap.xml`).
+5. Crear el Perfil de Empresa en Google y pedir reseñas ahí. Search Console ya está registrado (sitemap enviado el 29-12-2026); la etiqueta `google-site-verification` de `index.html` no se debe borrar.
 6. Agregar una dirección o comuna base en los datos `ld+json` cuando exista.
 
 ## Créditos
